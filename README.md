@@ -220,4 +220,4 @@ location = "us-east"
 
 ## License
 
-This project wraps the TrustTunnel library. Please refer to the TrustTunnel license for the underlying library terms.
+Source-available under the PolyForm Perimeter License 1.0.1 — see [LICENSE](LICENSE). Bundled upstream TrustTunnel components retain their Apache-2.0 license — see [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
