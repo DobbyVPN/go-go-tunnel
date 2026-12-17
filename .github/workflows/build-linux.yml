@@ -2,8 +2,42 @@ name: Build Linux
 
 on:
   push:
-    branches: ["*"]
+    branches: ["main"]
+    paths:
+      - ".github/workflows/**"
+      - "TrustTunnelClient"
+      - ".gitmodules"
+      - ".gitattributes"
+      - "dobby_bridge/CMakeLists.txt"
+      - "dobby_bridge/dobby_bridge_common.h"
+      - "dobby_bridge/dobby_bridge_unix.cpp"
+      - "go.mod"
+      - "go.sum"
+      - "manager/**"
+      - "log/**"
+      - "examples/**"
+      - "scripts/**"
+      - "README.md"
+      - "LICENSE"
+      - "THIRD_PARTY_NOTICES"
   pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "TrustTunnelClient"
+      - ".gitmodules"
+      - ".gitattributes"
+      - "dobby_bridge/CMakeLists.txt"
+      - "dobby_bridge/dobby_bridge_common.h"
+      - "dobby_bridge/dobby_bridge_unix.cpp"
+      - "go.mod"
+      - "go.sum"
+      - "manager/**"
+      - "log/**"
+      - "examples/**"
+      - "scripts/**"
+      - "README.md"
+      - "LICENSE"
+      - "THIRD_PARTY_NOTICES"
   workflow_dispatch:
 
 env:
@@ -29,6 +63,9 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+
+      - name: Verify repository and workflow contracts
+        run: python3 -m unittest discover -s scripts/tests -p "test_*.py" -v
 
       - name: Install system packages
         run: |

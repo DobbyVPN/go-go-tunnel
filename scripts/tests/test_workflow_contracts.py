@@ -67,7 +67,11 @@ class WorkflowContractTests(unittest.TestCase):
         )
         for name in ("build-ios.yml", "build-macos.yml"):
             source = (WORKFLOWS / name).read_text(encoding="utf-8")
-            static_source = source if name == "build-ios.yml" else source[source.index("  macos-static:"):]
+            static_source = (
+                source[source.index("jobs:"):]
+                if name == "build-ios.yml"
+                else source[source.index("  macos-static:"):]
+            )
             for suite in suites:
                 self.assertIn(suite, static_source, f"{name}: {suite}")
             self.assertLess(
@@ -348,6 +352,46 @@ class WorkflowContractTests(unittest.TestCase):
             "name: libdobby_bridge-ios-simulator",
         ):
             self.assertIn(required, source)
+
+    def test_platform_workflows_scope_triggers_by_path(self) -> None:
+        shared_paths = (
+            '"TrustTunnelClient"',
+            '"dobby_bridge/CMakeLists.txt"',
+            '"dobby_bridge/dobby_bridge_common.h"',
+            '"go.mod"',
+            '"manager/**"',
+        )
+        for name in (
+            "build-android.yml",
+            "build-ios.yml",
+            "build-linux.yml",
+            "build-macos.yml",
+            "build-windows.yml",
+        ):
+            source = (WORKFLOWS / name).read_text(encoding="utf-8")
+            self.assertIn("workflow_dispatch:", source, name)
+            self.assertIn('branches: ["main"]', source, name)
+            self.assertGreaterEqual(source.count("paths:"), 2, name)
+            for path in shared_paths:
+                self.assertIn(path, source, f"{name}: {path}")
+            if name != "build-linux.yml":
+                self.assertIn('"scripts/prepare_pinned_conan.py"', source, name)
+
+        windows = (WORKFLOWS / "build-windows.yml").read_text(encoding="utf-8")
+        self.assertIn('".github/workflows/build-windows.yml"', windows)
+        self.assertIn('"dobby_bridge/dobby_bridge_windows.cpp"', windows)
+        self.assertNotIn("build-macos.yml", windows)
+        self.assertNotIn("dobby_bridge_ios.mm", windows)
+
+        for apple in ("build-macos.yml", "build-ios.yml"):
+            source = (WORKFLOWS / apple).read_text(encoding="utf-8")
+            self.assertNotIn("build-windows.yml", source, apple)
+            self.assertNotIn("dobby_bridge_windows.cpp", source, apple)
+
+        linux = (WORKFLOWS / "build-linux.yml").read_text(encoding="utf-8")
+        self.assertIn('".github/workflows/**"', linux)
+        self.assertIn('"scripts/**"', linux)
+        self.assertIn("unittest discover -s scripts/tests", linux)
 
 
 if __name__ == "__main__":
