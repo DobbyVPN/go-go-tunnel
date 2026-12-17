@@ -407,11 +407,11 @@ def enforce_msvc_195_compat_provider(provider: Path) -> str:
         source,
         PROVIDER_MSVC_VERSION_POINT,
         PROVIDER_MSVC_VERSION_POINT
-        + '''        if(NOT MSVC_VERSION EQUAL 1951)
-            message(FATAL_ERROR "Dobby MSVC compatibility requires exact MSVC 19.51")
+        + '''        if(MSVC_VERSION LESS 1950 OR MSVC_VERSION GREATER 1959)
+            message(FATAL_ERROR "Dobby MSVC compatibility requires MSVC 19.5x (v145)")
         endif()
         # Conan 2.12's CMakeToolchain mapping ends at 194. The real compiler
-        # remains the exact CMake-bound MSVC 19.51 executable.
+        # remains the exact CMake-bound MSVC 19.5x executable.
         set(_COMPILER_VERSION "194")
         # Conan's single-config Release toolchain can emit this exact generator
         # expression. Normalize only its static-Release equivalent; every other
@@ -426,7 +426,7 @@ def enforce_msvc_195_compat_provider(provider: Path) -> str:
         source,
         PROVIDER_COMPILER_EXECUTABLES_POINT,
         PROVIDER_COMPILER_EXECUTABLES_POINT
-        + '''    if(MSVC AND MSVC_VERSION EQUAL 1951)
+        + '''    if(MSVC AND MSVC_VERSION GREATER_EQUAL 1950 AND MSVC_VERSION LESS 1960)
         # The workflow already activated the exact v145 environment. Prevent
         # Conan from interpreting compatibility identity 194 as Visual Studio 17.
         string(APPEND PROFILE "tools.microsoft.msbuild:installation_path=\\n")
@@ -568,7 +568,7 @@ def main() -> int:
     parser.add_argument(
         "--msvc-195-compat",
         action="store_true",
-        help="recursively map exact MSVC 19.51 to Conan 2.12 package identity 194",
+        help="recursively map MSVC 19.5x (v145) to Conan 2.12 package identity 194",
     )
     args = parser.parse_args()
     try:

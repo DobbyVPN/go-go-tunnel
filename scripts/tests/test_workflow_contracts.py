@@ -184,12 +184,12 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("Join-Path $env:VCToolsInstallDir 'bin\\Hostx64\\x64\\link.exe'", source)
         self.assertIn("Get-Item -LiteralPath $compilerPath -ErrorAction Stop", source)
         self.assertIn("Get-Item -LiteralPath $linkerPath -ErrorAction Stop", source)
-        self.assertIn("$compilerFileVersion -notmatch '^14\\.51\\.'", source)
-        self.assertIn("$linkerFileVersion -notmatch '^14\\.51\\.'", source)
-        self.assertIn("$env:VCToolsVersion -notmatch '^14\\.51\\.'", source)
+        self.assertIn("$compilerFileVersion -notmatch '^14\\.5\\d\\.'", source)
+        self.assertIn("$linkerFileVersion -notmatch '^14\\.5\\d\\.'", source)
+        self.assertIn("$env:VCToolsVersion -notmatch '^14\\.5\\d\\.'", source)
         self.assertIn("Set-Content -LiteralPath $probePath -Value 'DOBBY_MSVC_VERSION _MSC_VER'", source)
         self.assertIn("& $compilerPath /nologo /EP $probePath", source)
-        self.assertIn("(?m)^DOBBY_MSVC_VERSION 1951\\r?$", source)
+        self.assertIn("(?m)^DOBBY_MSVC_VERSION 195\\d\\r?$", source)
         self.assertIn('Add-Content -LiteralPath $env:GITHUB_ENV -Value "DOBBY_MSVC_COMPILER=$compilerPath"', source)
         self.assertIn('Add-Content -LiteralPath $env:GITHUB_ENV -Value "DOBBY_MSVC_LINKER=$linkerPath"', source)
         self.assertIn("Add-Content -LiteralPath $env:GITHUB_PATH -Value (Split-Path -Parent $compilerPath)", source)
@@ -212,7 +212,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("$settings.'compiler.runtime_type' -ne 'Release'", source)
         self.assertIn("$effectiveProfile.host.conf.'tools.microsoft.msbuild:installation_path' -ne ''", source)
         self.assertIn('set(_COMPILER_VERSION "194")', preparation)
-        self.assertIn("requires exact MSVC 19.51", preparation)
+        self.assertIn("requires MSVC 19.5x (v145)", preparation)
         self.assertIn(
             'CMAKE_MSVC_RUNTIME_LIBRARY STREQUAL '
             '"$<$<CONFIG:Release>:MultiThreaded>"',

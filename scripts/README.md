@@ -119,7 +119,7 @@ TrustTunnel and delivered bridge target settings instead of depending on an
 image-specific implicit default.
 Conan 2.12.2 accepts the detected MSVC 195 setting but its internal CMake
 toolchain mapping ends at 194. The Windows workflow therefore requires the
-actual hosted compiler and tools to be exactly MSVC 19.51 / 14.51, then patches
+actual hosted compiler and tools to be MSVC 19.5x / 14.5x (v145), then patches
 the pinned Conan provider to use the binary-compatible 194 package identity in
 every recursively generated host profile. Those profiles retain the exact v145
 compiler paths and disable redundant Visual Studio activation, so Conan cannot
