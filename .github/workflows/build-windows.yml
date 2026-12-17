@@ -2,8 +2,42 @@ name: Build Windows
 
 on:
   push:
-    branches: ["*"]
+    branches: ["main"]
+    paths:
+      - ".github/workflows/build-windows.yml"
+      - "TrustTunnelClient"
+      - ".gitmodules"
+      - ".gitattributes"
+      - "dobby_bridge/CMakeLists.txt"
+      - "dobby_bridge/dobby_bridge_common.h"
+      - "dobby_bridge/dobby_bridge_windows.cpp"
+      - "go.mod"
+      - "go.sum"
+      - "manager/**"
+      - "log/**"
+      - "examples/**"
+      - "lib/windows/**"
+      - "scripts/prepare_pinned_conan.py"
+      - "scripts/pins/quiche-0.17.1.Cargo.lock"
+      - "scripts/pins/quiche-0.17.1-ring-0.17.Cargo.lock"
   pull_request:
+    paths:
+      - ".github/workflows/build-windows.yml"
+      - "TrustTunnelClient"
+      - ".gitmodules"
+      - ".gitattributes"
+      - "dobby_bridge/CMakeLists.txt"
+      - "dobby_bridge/dobby_bridge_common.h"
+      - "dobby_bridge/dobby_bridge_windows.cpp"
+      - "go.mod"
+      - "go.sum"
+      - "manager/**"
+      - "log/**"
+      - "examples/**"
+      - "lib/windows/**"
+      - "scripts/prepare_pinned_conan.py"
+      - "scripts/pins/quiche-0.17.1.Cargo.lock"
+      - "scripts/pins/quiche-0.17.1-ring-0.17.Cargo.lock"
   workflow_dispatch:
 
 env:
