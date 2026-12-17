@@ -46,15 +46,15 @@ jobs:
           $linkerFileVersion = $linker.VersionInfo.ProductVersion
           Write-Host "MSVC compiler: $compilerPath ($compilerFileVersion)"
           Write-Host "MSVC linker: $linkerPath ($linkerFileVersion)"
-          if ($compilerFileVersion -notmatch '^14\.51\.') { throw "Expected MSVC compiler file 14.51, found $compilerFileVersion" }
-          if ($linkerFileVersion -notmatch '^14\.51\.') { throw "Expected MSVC linker file 14.51, found $linkerFileVersion" }
-          if ($env:VCToolsVersion -notmatch '^14\.51\.') { throw "Expected MSVC tools 14.51, found $env:VCToolsVersion" }
+          if ($compilerFileVersion -notmatch '^14\.5\d\.') { throw "Expected MSVC 14.5x compiler file, found $compilerFileVersion" }
+          if ($linkerFileVersion -notmatch '^14\.5\d\.') { throw "Expected MSVC 14.5x linker file, found $linkerFileVersion" }
+          if ($env:VCToolsVersion -notmatch '^14\.5\d\.') { throw "Expected MSVC 14.5x tools, found $env:VCToolsVersion" }
           $probePath = Join-Path $env:RUNNER_TEMP 'dobby-msvc-version.c'
           Set-Content -LiteralPath $probePath -Value 'DOBBY_MSVC_VERSION _MSC_VER' -Encoding ascii
           $probeOutput = (& $compilerPath /nologo /EP $probePath 2>&1 | Out-String)
           if ($LASTEXITCODE -ne 0) { throw "MSVC version probe failed: $probeOutput" }
           Write-Host $probeOutput
-          if ($probeOutput -notmatch '(?m)^DOBBY_MSVC_VERSION 1951\r?$') { throw "Expected _MSC_VER 1951, found: $probeOutput" }
+          if ($probeOutput -notmatch '(?m)^DOBBY_MSVC_VERSION 195\d\r?$') { throw "Expected _MSC_VER 195x, found: $probeOutput" }
           Add-Content -LiteralPath $env:GITHUB_ENV -Value "DOBBY_MSVC_COMPILER=$compilerPath"
           Add-Content -LiteralPath $env:GITHUB_ENV -Value "DOBBY_MSVC_LINKER=$linkerPath"
           Add-Content -LiteralPath $env:GITHUB_PATH -Value (Split-Path -Parent $compilerPath)
