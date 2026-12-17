@@ -232,9 +232,10 @@ class PinnedConanPreparationTests(unittest.TestCase):
             )
 
             generated = provider.read_text(encoding="utf-8")
-            self.assertEqual(generated.count("MSVC_VERSION EQUAL 1951"), 2)
+            self.assertIn("MSVC_VERSION LESS 1950 OR MSVC_VERSION GREATER 1959", generated)
+            self.assertIn("MSVC_VERSION GREATER_EQUAL 1950 AND MSVC_VERSION LESS 1960", generated)
             self.assertIn('set(_COMPILER_VERSION "194")', generated)
-            self.assertIn("requires exact MSVC 19.51", generated)
+            self.assertIn("requires MSVC 19.5x (v145)", generated)
             self.assertIn(
                 'CMAKE_MSVC_RUNTIME_LIBRARY STREQUAL "$<$<CONFIG:Release>:MultiThreaded>"',
                 generated,
